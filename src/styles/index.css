@@ -1,1 +1,172 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource/bai-jamjuree/400.css';
+@import '@fontsource/bai-jamjuree/600.css';
+@import '@fontsource/bai-jamjuree/700.css';
+
+/*
+  Tokens da marca Espaço Infinity + Vida e Saúde (cores do site antigo, _briefing/CONTEUDO.md).
+  As variáveis do shadcn (--background, --primary...) são os tokens semânticos: a marca entra nelas.
+*/
+:root {
+  --ink: #13141d;
+  --ink-raised: #1f2030;
+  --ink-soft: #454653;
+  --gold: #f9d261;
+  --gold-deep: #997641;
+  /* Dourado escurecido para texto pequeno em fundo claro (contraste 5.9:1 no creme). */
+  --gold-ink: #7a5c2e;
+  --cream: #fefbef;
+  --cream-deep: #fdedbe;
+  --mist: #e9e9ea;
+  --slate: #a3a4aa;
+  --whatsapp: #25d366;
+
+  --background: var(--ink);
+  --foreground: var(--cream);
+  --card: var(--ink-raised);
+  --card-foreground: var(--cream);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ink-raised);
+  --secondary-foreground: var(--cream);
+  --muted: var(--ink-raised);
+  --muted-foreground: var(--slate);
+  --accent: var(--ink-soft);
+  --accent-foreground: var(--cream);
+  --border: rgb(253 237 190 / 0.15);
+  --input: rgb(253 237 190 / 0.15);
+  --ring: var(--gold);
+
+  /* Raio: uma escala só. Interno = externo menos o padding. */
+  --radius: 1rem;
+
+  /* Motion: os mesmos valores em src/lib/motion.ts */
+  --ease-out-brand: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+
+  --header-height: 4.5rem;
+}
+
+@theme inline {
+  --font-sans: 'Bai Jamjuree', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-ink: var(--gold-ink);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-mist: var(--mist);
+  --color-slate: var(--slate);
+  --color-whatsapp: var(--whatsapp);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+  --radius-2xl: calc(var(--radius) + 1rem);
+
+  --ease-brand: var(--ease-out-brand);
+
+  /* Escala tipográfica fluida (poucos degraus) */
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.02em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --shadow-glow: 0 20px 60px -20px rgb(249 210 97 / 0.35);
+  --shadow-card: 0 24px 48px -24px rgb(19 20 29 / 0.35);
+
+  --z-header: 40;
+  --z-float: 50;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+    -webkit-text-size-adjust: 100%;
+    /* Barra de rolagem fina com as cores da marca */
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-soft) var(--ink);
+  }
+
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--ink);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--ink-soft);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+/* A barra de rolagem não pode empurrar a página para o lado ao abrir camadas (exigência da tarefa). */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Fora de qualquer @layer, para vencer o estilo que o react-remove-scroll injeta. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  --removed-body-scroll-bar-size: 0px;
+}

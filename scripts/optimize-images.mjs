@@ -24,6 +24,7 @@ const svgs = [
   ['logo/logo.svg', 'logo.svg'],
   ['imagens/graficos/plus.svg', 'plus.svg'],
   ['imagens/graficos/infinity.svg', 'infinity.svg'],
+  ['imagens/fundos/Branding.svg', 'branding.svg'],
   ['imagens/icones/Decolar.svg', 'icons/decolar.svg'],
   ['imagens/icones/PS-prosa-de-sucesso.svg', 'icons/ps.svg'],
   ['imagens/icones/MIS-mentoria-iteligencia-sistemica.svg', 'icons/mis.svg'],
@@ -38,8 +39,14 @@ async function optimizePhoto({ src, name, widths }) {
   for (const width of widths) {
     if (width > original) throw new Error(`${src}: ${width}px é maior que o original (${original}px)`)
     const base = sharp(input).resize({ width })
-    await base.clone().avif({ quality: 55, effort: 6 }).toFile(path.join(IMG, `${name}-${width}.avif`))
-    await base.clone().webp({ quality: 78 }).toFile(path.join(IMG, `${name}-${width}.webp`))
+    await base
+      .clone()
+      .avif({ quality: 55, effort: 6 })
+      .toFile(path.join(IMG, `${name}-${width}.avif`))
+    await base
+      .clone()
+      .webp({ quality: 78 })
+      .toFile(path.join(IMG, `${name}-${width}.webp`))
   }
 }
 
@@ -47,9 +54,13 @@ async function optimizePhoto({ src, name, widths }) {
 async function buildShareImage() {
   const W = 1200
   const H = 630
-  const couple = await sharp(path.join(SRC, 'nao-usados/tiago-e-aline.png')).resize({ height: 600 }).toBuffer()
+  const couple = await sharp(path.join(SRC, 'nao-usados/tiago-e-aline.png'))
+    .resize({ height: 600 })
+    .toBuffer()
   const { width: coupleWidth = 0 } = await sharp(couple).metadata()
-  const logo = await sharp(path.join(SRC, 'logo/logo.svg'), { density: 300 }).resize({ width: 560 }).toBuffer()
+  const logo = await sharp(path.join(SRC, 'logo/logo.svg'), { density: 300 })
+    .resize({ width: 560 })
+    .toBuffer()
   const glow = Buffer.from(
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
       <defs><radialGradient id="g" cx="78%" cy="55%" r="55%">
@@ -72,7 +83,11 @@ async function buildShareImage() {
 async function buildFavicons() {
   const src = path.join(SRC, 'logo/favicon.png')
   await sharp(src).resize(32).png().toFile(path.join(OUT, 'favicon-32.png'))
-  await sharp(src).resize(180).flatten({ background: '#13141D' }).png().toFile(path.join(OUT, 'apple-touch-icon.png'))
+  await sharp(src)
+    .resize(180)
+    .flatten({ background: '#13141D' })
+    .png()
+    .toFile(path.join(OUT, 'apple-touch-icon.png'))
 }
 
 await rm(IMG, { recursive: true, force: true })
