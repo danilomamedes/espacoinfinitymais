@@ -189,10 +189,12 @@
 /*
   O Motion grava o estado inicial (opacity 0) no HTML pré-renderizado. Até o React hidratar
   (main.tsx marca o <html> com data-hydrated), os blocos com data-reveal ficam visíveis: sem
-  JavaScript, ou com o bundle falhando, o conteúdo continua lá. Fora de @layer para vencer o
-  estilo inline.
+  JavaScript, ou com o bundle falhando, o conteúdo continua lá. Depois, os que já estavam na
+  tela (data-seen, ver main.tsx) continuam visíveis em vez de piscar. Fora de @layer para vencer
+  o estilo inline. O hover dos cartões usa a propriedade `translate`, que isto não afeta.
 */
-html:not([data-hydrated]) [data-reveal] {
+html:not([data-hydrated]) [data-reveal],
+[data-reveal][data-seen] {
   opacity: 1 !important;
   transform: none !important;
 }

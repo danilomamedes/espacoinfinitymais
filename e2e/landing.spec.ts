@@ -1,4 +1,4 @@
-import { expect, type Locator, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 
 const WHATSAPP = 'https://wa.me/5562981209231'
 
@@ -140,6 +140,59 @@ test('chamada final mostra o número em texto, caso o WhatsApp não abra', async
   const section = page.locator('#prosa-de-sucesso')
   await expect(section.getByText('Prefere ligar ou salvar?')).toBeVisible()
   await expect(section.locator('a[href="tel:+5562981209231"]')).toHaveText('(62) 98120-9231')
+})
+
+test.describe('hidratação com o JS atrasado', () => {
+  test.beforeEach(async ({ page }) => {
+    // Atrasa o bundle para a página pré-renderizada ficar na tela antes de hidratar.
+    await page.route('**/assets/*.js', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      await route.continue()
+    })
+    // A cada quadro, desde o HTML puro: o título de Programas está na tela? com que opacidade?
+    await page.addInitScript(() => {
+      const frames: { onScreen: boolean; opacity: number }[] = []
+      Object.assign(window, { __frames: frames })
+      const sample = () => {
+        const el = document.getElementById('programas-title')
+        if (el) {
+          const rect = el.getBoundingClientRect()
+          let opacity = 1
+          for (let node: Element | null = el; node; node = node.parentElement) {
+            opacity *= Number(getComputedStyle(node).opacity)
+          }
+          frames.push({ onScreen: rect.bottom > 0 && rect.top < window.innerHeight, opacity })
+        }
+        requestAnimationFrame(sample)
+      }
+      requestAnimationFrame(sample)
+    })
+  })
+
+  /** Falha se o título apareceu inteiro na tela e depois sumiu (a "piscada"). */
+  async function expectNoFlicker(page: Page) {
+    await expect(page.locator('html[data-hydrated]')).toHaveCount(1)
+    await page.waitForTimeout(1500)
+    const frames = await page.evaluate(
+      () => (window as unknown as { __frames: { onScreen: boolean; opacity: number }[] }).__frames,
+    )
+    const shownAt = frames.findIndex((f) => f.onScreen && f.opacity > 0.99)
+    expect(shownAt).toBeGreaterThanOrEqual(0)
+    const hiddenLater = frames.slice(shownAt).filter((f) => f.onScreen && f.opacity < 0.5)
+    expect(hiddenLater).toHaveLength(0)
+  }
+
+  test('quem chega por âncora não vê o título piscar', async ({ page }) => {
+    await page.goto('/#programas', { waitUntil: 'commit' })
+    await expectNoFlicker(page)
+  })
+
+  test('quem rola antes do JS carregar não vê o título piscar', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'commit' })
+    await page.locator('#programas-title').scrollIntoViewIfNeeded()
+    await expect(page.locator('html[data-hydrated]')).toHaveCount(0)
+    await expectNoFlicker(page)
+  })
 })
 
 test.describe('sem JavaScript', () => {
