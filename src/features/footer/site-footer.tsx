@@ -22,7 +22,10 @@ export function SiteFooter() {
               loading="lazy"
               className="h-6 w-auto self-start"
             />
-            <p className="max-w-md text-sm text-slate">{footer.copyright(year)}</p>
+            {/* O HTML pré-renderizado leva o ano do build; no navegador vale o ano atual. */}
+            <p suppressHydrationWarning className="max-w-md text-sm text-slate">
+              {footer.copyright(year)}
+            </p>
           </div>
           <ul className="flex flex-wrap gap-x-6">
             <li>

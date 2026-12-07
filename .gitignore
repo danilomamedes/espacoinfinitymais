@@ -11,3 +11,4 @@ _briefing/
 .taste-skill/
 .claude/settings.local.json
 .DS_Store
+dist-ssr/

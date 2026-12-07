@@ -22,7 +22,8 @@ test('prints das seções', async ({ page }, testInfo) => {
   })
   for (const [name, selector] of sections) {
     const section = page.locator(selector)
-    await section.scrollIntoViewIfNeeded()
+    // Rola até o topo da seção, para as entradas dos títulos dispararem como na navegação real.
+    await section.evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
     // Espera a entrada curta das seções terminar.
     await page.waitForTimeout(900)
     await section.screenshot({ path: `docs/screenshots/${testInfo.project.name}/${name}.png` })

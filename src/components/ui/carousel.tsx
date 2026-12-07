@@ -60,10 +60,26 @@ function Carousel({
     },
     [api],
   )
-  const canScrollPrev = React.useSyncExternalStore(subscribe, () => api?.canScrollPrev() ?? false)
-  const canScrollNext = React.useSyncExternalStore(subscribe, () => api?.canScrollNext() ?? false)
-  const selectedIndex = React.useSyncExternalStore(subscribe, () => api?.selectedScrollSnap() ?? 0)
-  const slideCount = React.useSyncExternalStore(subscribe, () => api?.scrollSnapList().length ?? 0)
+  const canScrollPrev = React.useSyncExternalStore(
+    subscribe,
+    () => api?.canScrollPrev() ?? false,
+    () => false,
+  )
+  const canScrollNext = React.useSyncExternalStore(
+    subscribe,
+    () => api?.canScrollNext() ?? false,
+    () => false,
+  )
+  const selectedIndex = React.useSyncExternalStore(
+    subscribe,
+    () => api?.selectedScrollSnap() ?? 0,
+    () => 0,
+  )
+  const slideCount = React.useSyncExternalStore(
+    subscribe,
+    () => api?.scrollSnapList().length ?? 0,
+    () => 0,
+  )
 
   const scrollPrev = React.useCallback(() => api?.scrollPrev(), [api])
   const scrollNext = React.useCallback(() => api?.scrollNext(), [api])

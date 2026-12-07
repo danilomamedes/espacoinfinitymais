@@ -16,7 +16,7 @@ type WhatsAppLinkProps = VariantProps<typeof buttonVariants> & {
 
 /** Botão que abre o WhatsApp em nova aba com a mensagem pronta do ponto da página. */
 export function WhatsAppLink({ cta, variant, size, className, withIcon = true }: WhatsAppLinkProps) {
-  const accessibleName = cta.ariaLabel ? `${cta.ariaLabel} ${ui.newTabSuffix}` : undefined
+  const accessibleName = cta.ariaLabel ? `${cta.label}: ${cta.ariaLabel} ${ui.newTabSuffix}` : undefined
   return (
     <a
       href={whatsappUrl(cta.message)}

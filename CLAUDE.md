@@ -32,9 +32,12 @@ Stack: React + Vite + TypeScript + Tailwind + shadcn/ui + Motion + Lucide.
 
 ## Comandos
 
-(O Theo completa quando o projeto estiver montado.)
-
-- `npm run dev`: abre a página em localhost.
+- `npm run dev`: abre a página em localhost (http://localhost:5173).
+- `npm run build`: typecheck, build e pré-renderização do HTML em `dist/`; `npm run preview` serve o build.
+- `npm run lint`, `npm run typecheck`, `npm test` (Vitest) e `npm run test:e2e` (Playwright sobre o build).
+- `SCREENSHOTS=1 npx playwright test screenshots`: prints de cada seção em `docs/screenshots/`.
+- `npm run images`: regera as imagens de `public/` a partir de `_briefing/`.
+- Conteúdo: tudo em `src/content/site.ts` (textos de `docs/copy.md`); links do WhatsApp só por `src/lib/whatsapp.ts`.
 
 ## Publicar
 

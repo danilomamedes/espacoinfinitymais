@@ -80,6 +80,14 @@ async function buildShareImage() {
     .toFile(path.join(OUT, 'og-image.jpg'))
 }
 
+// O infinito decorativo vai como bitmap: o SVG com contorno em degradê, ampliado, custa segundos de renderização no celular.
+async function buildInfinityBitmap() {
+  await sharp(path.join(SRC, 'imagens/graficos/infinity.svg'), { density: 200 })
+    .resize({ width: 1600 })
+    .webp({ quality: 60, alphaQuality: 60 })
+    .toFile(path.join(IMG, 'infinity-1600.webp'))
+}
+
 async function buildFavicons() {
   const src = path.join(SRC, 'logo/favicon.png')
   await sharp(src).resize(32).png().toFile(path.join(OUT, 'favicon-32.png'))
@@ -96,4 +104,5 @@ await Promise.all(photos.map(optimizePhoto))
 await Promise.all(svgs.map(([from, to]) => copyFile(path.join(SRC, from), path.join(IMG, to))))
 await buildShareImage()
 await buildFavicons()
+await buildInfinityBitmap()
 console.log('Imagens geradas em public/')

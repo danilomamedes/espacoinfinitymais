@@ -1,13 +1,17 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { HomePage } from '@/pages/home-page'
 import '@/styles/index.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemento #root não encontrado no index.html')
 
-createRoot(root).render(
+const app = (
   <StrictMode>
     <HomePage />
-  </StrictMode>,
+  </StrictMode>
 )
+
+// No build a página já vem pré-renderizada (scripts/prerender.mjs); no `npm run dev`, não.
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

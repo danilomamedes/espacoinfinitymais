@@ -44,8 +44,10 @@ export function ContactSection() {
             </a>
           </ContactRow>
           <ContactRow icon={Mail} label={contact.labels.email}>
-            <a href={`mailto:${business.email}`} className={cn(linkStyle, 'break-all')}>
-              {business.email}
+            <a href={`mailto:${business.email}`} className={linkStyle}>
+              {/* Quebra de linha permitida antes do @, para o e-mail não partir no meio no celular. */}
+              {business.email.split('@')[0]}
+              <wbr />@{business.email.split('@')[1]}
             </a>
           </ContactRow>
           <ContactRow icon={MapPin} label={contact.labels.address}>

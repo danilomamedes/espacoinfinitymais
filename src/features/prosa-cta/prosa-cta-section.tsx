@@ -21,10 +21,11 @@ export function ProsaCtaSection() {
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(19_20_29/0.6),rgb(19_20_29/0.95)_75%)]" />
         <img
-          src="/images/infinity.svg"
+          src="/images/infinity-1600.webp"
+          loading="lazy"
           alt=""
-          width={990}
-          height={411}
+          width={1600}
+          height={664}
           className="absolute top-1/2 left-1/2 w-[160%] max-w-none -translate-x-1/2 -translate-y-1/2 sm:w-[110%] lg:w-[72rem]"
         />
       </div>

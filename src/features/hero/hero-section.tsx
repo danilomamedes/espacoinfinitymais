@@ -84,13 +84,8 @@ function HeroBackdrop() {
         transition={{ duration: 1.2, ease: easeOut }}
         className="absolute right-[-20%] bottom-[-10%] size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(249_210_97/0.22),transparent)] lg:right-[-6%] lg:size-[56rem]"
       />
-      <img
-        src="/images/infinity.svg"
-        alt=""
-        width={990}
-        height={411}
-        className="absolute top-[30%] right-[-40%] w-[170%] max-w-none opacity-70 sm:right-[-10%] sm:w-[110%] lg:top-[16%] lg:right-[-20%] lg:w-[80%]"
-      />
+      {/* Fundo em CSS: no celular não é baixado nem disputa o LCP com a foto. */}
+      <div className="absolute top-[16%] right-[-10%] aspect-[1600/664] w-[110%] bg-contain bg-no-repeat opacity-70 max-sm:hidden sm:bg-[url(/images/infinity-1600.webp)] lg:right-[-20%] lg:w-[80%]" />
       <img
         src="/images/plus.svg"
         alt=""
