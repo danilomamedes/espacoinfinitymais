@@ -2,7 +2,8 @@ import { Reveal } from '@/components/reveal'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { SectionIntro } from '@/components/section-intro'
 import { WhatsAppLink } from '@/components/whatsapp-link'
-import { prosaCta } from '@/content/site'
+import { business, prosaCta } from '@/content/site'
+import { phoneUrl } from '@/lib/links'
 
 /** Chamada final. Centralizada de propósito: é o fecho da página, uma única ação. */
 export function ProsaCtaSection() {
@@ -33,7 +34,18 @@ export function ProsaCtaSection() {
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 px-5 text-center sm:px-8">
         <SectionIntro intro={prosaCta.intro} headingId={headingId} align="center" />
         <Reveal delay={0.1} className="flex w-full flex-col items-center gap-8">
-          <WhatsAppLink cta={prosaCta.cta} className="w-full sm:w-auto" />
+          <div className="flex w-full flex-col items-center gap-2">
+            <WhatsAppLink cta={prosaCta.cta} className="w-full sm:w-auto" />
+            <p className="text-sm text-slate">
+              {prosaCta.fallback}{' '}
+              <a
+                href={phoneUrl(business.whatsappNumber)}
+                className="inline-flex min-h-11 items-center rounded-sm font-semibold text-mist underline decoration-mist/30 underline-offset-4 hover:decoration-gold"
+              >
+                {business.whatsappDisplay}
+              </a>
+            </p>
+          </div>
           <p className="text-2xl font-semibold text-balance text-gold sm:text-3xl">{prosaCta.quote}</p>
         </Reveal>
       </div>

@@ -33,6 +33,7 @@ function ProgramCard({ program }: { program: Program }) {
   const featured = Boolean(program.badge)
   return (
     <m.li
+      data-reveal
       variants={{
         hidden: { opacity: 0, y: 16 },
         shown: { opacity: 1, y: 0, transition: { duration: duration.slow, ease: easeOut } },

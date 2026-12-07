@@ -102,6 +102,31 @@
 
   --z-header: 40;
   --z-float: 50;
+
+  /*
+    Entrada da capa em CSS, e não em Motion: roda já no HTML pré-renderizado, sem esperar o
+    JavaScript, e o texto aparece mesmo se o bundle falhar ou demorar.
+  */
+  --animate-rise: rise 700ms var(--ease-out-brand) both;
+  --animate-settle: settle 1100ms var(--ease-out-brand) both;
+  --animate-fade-in: fade-in 1200ms var(--ease-out-brand) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(24px) scale(0.96);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
@@ -156,8 +181,20 @@
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
+      animation-delay: 0s !important;
     }
   }
+}
+
+/*
+  O Motion grava o estado inicial (opacity 0) no HTML pré-renderizado. Até o React hidratar
+  (main.tsx marca o <html> com data-hydrated), os blocos com data-reveal ficam visíveis: sem
+  JavaScript, ou com o bundle falhando, o conteúdo continua lá. Fora de @layer para vencer o
+  estilo inline.
+*/
+html:not([data-hydrated]) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 /* A barra de rolagem não pode empurrar a página para o lado ao abrir camadas (exigência da tarefa). */

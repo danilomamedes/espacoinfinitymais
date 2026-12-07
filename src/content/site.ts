@@ -253,6 +253,8 @@ export const prosaCta = {
   } satisfies SectionIntro,
   cta: { label: 'Agendar Sessão Gratuita', message: SCHEDULE_MESSAGE } satisfies WhatsAppCta,
   quote: '“Uma conversa pode transformar tudo.”',
+  /** Para quem não consegue abrir o WhatsApp (docs/copy.md, microcopy). */
+  fallback: 'Prefere ligar ou salvar? WhatsApp',
   background: {
     name: 'prosa-fundo',
     widths: [640, 1280],

@@ -10,8 +10,9 @@ import { whatsappUrl } from '@/lib/whatsapp'
 
 const fullAddress = `${business.address.street}, ${business.address.district}, ${business.address.city}`
 
+// min-h-11: área de toque de 44 px no celular.
 const linkStyle =
-  'rounded-sm font-semibold text-ink underline decoration-ink/25 underline-offset-4 transition-colors duration-(--duration-fast) hover:decoration-gold-ink'
+  'inline-flex min-h-11 items-center self-start rounded-sm font-semibold text-ink underline decoration-ink/25 underline-offset-4 transition-colors duration-(--duration-fast) hover:decoration-gold-ink'
 
 export function ContactSection() {
   const headingId = `${contact.id}-title`
@@ -46,8 +47,10 @@ export function ContactSection() {
           <ContactRow icon={Mail} label={contact.labels.email}>
             <a href={`mailto:${business.email}`} className={linkStyle}>
               {/* Quebra de linha permitida antes do @, para o e-mail não partir no meio no celular. */}
-              {business.email.split('@')[0]}
-              <wbr />@{business.email.split('@')[1]}
+              <span>
+                {business.email.split('@')[0]}
+                <wbr />@{business.email.split('@')[1]}
+              </span>
             </a>
           </ContactRow>
           <ContactRow icon={MapPin} label={contact.labels.address}>
@@ -58,7 +61,7 @@ export function ContactSection() {
               <a
                 href={mapSearchUrl(fullAddress)}
                 {...externalLinkProps}
-                className="inline-flex items-center gap-1 self-start rounded-sm text-sm font-semibold text-gold-ink hover:underline"
+                className="inline-flex min-h-11 items-center gap-1 self-start rounded-sm text-sm font-semibold text-gold-ink hover:underline"
               >
                 {contact.labels.map}
                 <ArrowUpRight aria-hidden="true" className="size-4" />

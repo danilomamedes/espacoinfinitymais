@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Locator, test } from '@playwright/test'
 
 const WHATSAPP = 'https://wa.me/5562981209231'
 
@@ -105,14 +105,71 @@ test.describe('landing page', () => {
   })
 })
 
+// toBeVisible() aceita opacidade 0; aqui conferimos a opacidade de verdade.
+const opacityOf = (locator: Locator) => locator.evaluate((el) => Number(getComputedStyle(el).opacity))
+
+/** Opacidade do elemento e de todos os ancestrais (a animação pode estar num wrapper). */
+const effectiveOpacityOf = (locator: Locator) =>
+  locator.evaluate((el) => {
+    let opacity = 1
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      opacity *= Number(getComputedStyle(node).opacity)
+    }
+    return opacity
+  })
+
+const SECTION_IDS = ['#quem-somos', '#momentos', '#programas', '#prosa-de-sucesso', '#contato']
+
+test('áreas de toque do contato com 44 px ou mais', async ({ page }) => {
+  await page.goto('/')
+  const contact = page.locator('#contato')
+  const links = [
+    contact.locator('a[href*="wa.me"]'),
+    contact.locator('a[href^="mailto:"]'),
+    contact.getByRole('link', { name: /Ver no mapa/ }),
+    page.getByRole('link', { name: /início da página/ }),
+  ]
+  for (const link of links) {
+    const box = await link.boundingBox()
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
+  }
+})
+
+test('chamada final mostra o número em texto, caso o WhatsApp não abra', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#prosa-de-sucesso')
+  await expect(section.getByText('Prefere ligar ou salvar?')).toBeVisible()
+  await expect(section.locator('a[href="tel:+5562981209231"]')).toHaveText('(62) 98120-9231')
+})
+
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('o HTML pré-renderizado mostra a capa, os títulos e os programas', async ({ page }) => {
+    await page.goto('/')
+    const heroCta = page.locator('#inicio a[href*="wa.me"]')
+    await expect.poll(() => effectiveOpacityOf(page.locator('h1'))).toBeGreaterThan(0.99)
+    await expect.poll(() => effectiveOpacityOf(heroCta)).toBeGreaterThan(0.99)
+    for (const id of SECTION_IDS) {
+      expect(await effectiveOpacityOf(page.locator(`${id} h2`)), id).toBeGreaterThan(0.99)
+    }
+    const cards = page.locator('#programas li')
+    await expect(cards).toHaveCount(6)
+    for (let i = 0; i < 6; i++) {
+      expect(await opacityOf(cards.nth(i))).toBeGreaterThan(0.99)
+    }
+  })
+})
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
   test('tudo aparece sem depender da animação', async ({ page }) => {
     await page.goto('/')
-    for (const id of ['#quem-somos', '#programas', '#contato']) {
-      await page.locator(id).scrollIntoViewIfNeeded()
-      await expect(page.locator(`${id} h2`)).toBeVisible()
+    for (const id of SECTION_IDS) {
+      // Rola até o título (não a seção): no celular, a de programas é mais alta que a tela.
+      await page.locator(`${id} h2`).scrollIntoViewIfNeeded()
+      await expect.poll(() => effectiveOpacityOf(page.locator(`${id} h2`)), id).toBeGreaterThan(0.99)
     }
     // Sem deslocamento: o título da capa já está na posição final.
     const transform = await page.locator('h1').evaluate((el) => getComputedStyle(el).transform)

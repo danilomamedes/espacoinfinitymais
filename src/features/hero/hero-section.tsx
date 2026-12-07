@@ -1,20 +1,14 @@
-import { m, type Variants } from 'motion/react'
+import type { CSSProperties } from 'react'
 import { HighlightedText } from '@/components/highlighted-text'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { Eyebrow } from '@/components/section-intro'
 import { WhatsAppLink } from '@/components/whatsapp-link'
 import { hero } from '@/content/site'
-import { duration, easeOut, stagger } from '@/lib/motion'
+import { stagger } from '@/lib/motion'
 
-// Entrada da capa: o texto sobe em sequência; a foto (LCP) já nasce visível e só assenta.
-const textGroup: Variants = {
-  hidden: {},
-  shown: { transition: { staggerChildren: stagger, delayChildren: 0.05 } },
-}
-const textItem: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  shown: { opacity: 1, y: 0, transition: { duration: duration.reveal, ease: easeOut } },
-}
+// Entrada da capa (CSS, ver --animate-rise em src/styles/index.css): o texto sobe em sequência;
+// a foto (LCP) já nasce visível e só assenta.
+const riseDelay = (index: number): CSSProperties => ({ animationDelay: `${0.05 + index * stagger}s` })
 
 export function HeroSection() {
   return (
@@ -26,37 +20,27 @@ export function HeroSection() {
       <HeroBackdrop />
 
       <div className="mx-auto grid max-w-7xl items-end gap-10 px-5 sm:px-8 lg:min-h-[calc(100dvh-var(--header-height))] lg:grid-cols-12 lg:gap-6">
-        <m.div
-          variants={textGroup}
-          initial="hidden"
-          animate="shown"
-          className="flex flex-col items-start gap-6 pt-10 sm:pt-16 lg:col-span-7 lg:self-center lg:pt-0 lg:pb-16"
-        >
-          <m.div variants={textItem}>
+        <div className="flex flex-col items-start gap-6 pt-10 sm:pt-16 lg:col-span-7 lg:self-center lg:pt-0 lg:pb-16">
+          <div className="animate-rise" style={riseDelay(0)}>
             <Eyebrow>{hero.eyebrow}</Eyebrow>
-          </m.div>
-          <m.h1
+          </div>
+          <h1
             id="hero-title"
-            variants={textItem}
-            className="max-w-[14ch] text-display font-bold text-balance"
+            style={riseDelay(1)}
+            className="max-w-[14ch] animate-rise text-display font-bold text-balance"
           >
             <HighlightedText text={hero.title} highlight={hero.titleHighlight} />
-          </m.h1>
-          <m.p variants={textItem} className="max-w-xl text-lead text-pretty text-mist">
+          </h1>
+          <p style={riseDelay(2)} className="max-w-xl animate-rise text-lead text-pretty text-mist">
             {hero.lead}
-          </m.p>
-          <m.div variants={textItem} className="flex w-full flex-col items-start gap-3 pt-2">
+          </p>
+          <div style={riseDelay(3)} className="flex w-full animate-rise flex-col items-start gap-3 pt-2">
             <WhatsAppLink cta={hero.cta} className="w-full sm:w-auto" />
             <p className="text-sm text-slate">{hero.note}</p>
-          </m.div>
-        </m.div>
+          </div>
+        </div>
 
-        <m.div
-          initial={{ scale: 0.96, y: 24 }}
-          animate={{ scale: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: easeOut }}
-          className="relative mx-auto w-full max-w-[22rem] origin-bottom sm:max-w-md lg:col-span-5 lg:max-w-none"
-        >
+        <div className="relative mx-auto w-full max-w-[22rem] origin-bottom animate-settle sm:max-w-md lg:col-span-5 lg:max-w-none">
           <ResponsiveImage
             photo={hero.photo}
             priority
@@ -68,7 +52,7 @@ export function HeroSection() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-ink to-transparent"
           />
-        </m.div>
+        </div>
       </div>
     </section>
   )
@@ -78,12 +62,7 @@ export function HeroSection() {
 function HeroBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <m.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, ease: easeOut }}
-        className="absolute right-[-20%] bottom-[-10%] size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(249_210_97/0.22),transparent)] lg:right-[-6%] lg:size-[56rem]"
-      />
+      <div className="absolute right-[-20%] bottom-[-10%] size-[44rem] animate-fade-in rounded-full bg-[radial-gradient(closest-side,rgb(249_210_97/0.22),transparent)] lg:right-[-6%] lg:size-[56rem]" />
       {/* Fundo em CSS: no celular não é baixado nem disputa o LCP com a foto. */}
       <div className="absolute top-[16%] right-[-10%] aspect-[1600/664] w-[110%] bg-contain bg-no-repeat opacity-70 max-sm:hidden sm:bg-[url(/images/infinity-1600.webp)] lg:right-[-20%] lg:w-[80%]" />
       <img
