@@ -17,17 +17,17 @@ npm run dev        # abre em http://localhost:5173
 
 ## Scripts
 
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Typecheck + build + pré-renderização do HTML (`dist/`) |
-| `npm run preview` | Serve o `dist/` localmente |
-| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
-| `npm run format` | Prettier |
-| `npm test` | Testes unitários (Vitest): links do WhatsApp e conteúdo |
-| `npm run test:e2e` | Testes no navegador (Playwright, desktop 1440 e celular 390) sobre o build |
-| `SCREENSHOTS=1 npx playwright test screenshots` | Gera os prints de cada seção em `docs/screenshots/` |
-| `npm run images` | Regera as imagens otimizadas de `public/` a partir de `_briefing/` (precisa da pasta local) |
+| Comando                                         | O que faz                                                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `npm run dev`                                   | Servidor de desenvolvimento                                                                 |
+| `npm run build`                                 | Typecheck + build + pré-renderização do HTML (`dist/`)                                      |
+| `npm run preview`                               | Serve o `dist/` localmente                                                                  |
+| `npm run lint` / `npm run typecheck`            | ESLint / TypeScript                                                                         |
+| `npm run format`                                | Prettier                                                                                    |
+| `npm test`                                      | Testes unitários (Vitest): links do WhatsApp e conteúdo                                     |
+| `npm run test:e2e`                              | Testes no navegador (Playwright, desktop 1440 e celular 390) sobre o build                  |
+| `SCREENSHOTS=1 npx playwright test screenshots` | Gera os prints de cada seção em `docs/screenshots/`                                         |
+| `npm run images`                                | Regera as imagens otimizadas de `public/` a partir de `_briefing/` (precisa da pasta local) |
 
 ## Onde está cada coisa
 
