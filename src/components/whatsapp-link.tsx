@@ -1,6 +1,6 @@
 import type { VariantProps } from 'class-variance-authority'
-import { MessageCircle } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
+import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { ui } from '@/content/site'
 import type { WhatsAppCta } from '@/content/types'
 import { externalLinkProps } from '@/lib/links'
@@ -10,7 +10,7 @@ import { whatsappUrl } from '@/lib/whatsapp'
 type WhatsAppLinkProps = VariantProps<typeof buttonVariants> & {
   cta: WhatsAppCta
   className?: string
-  /** Mostra o ícone de conversa antes do texto. */
+  /** Mostra o ícone do WhatsApp antes do texto. */
   withIcon?: boolean
 }
 
@@ -24,7 +24,7 @@ export function WhatsAppLink({ cta, variant, size, className, withIcon = true }:
       aria-label={accessibleName}
       className={cn(buttonVariants({ variant, size }), className)}
     >
-      {withIcon && <MessageCircle aria-hidden="true" />}
+      {withIcon && <WhatsAppIcon />}
       <span>{cta.label}</span>
       {!cta.ariaLabel && <span className="sr-only">{ui.newTabSuffix}</span>}
     </a>

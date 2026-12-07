@@ -1,7 +1,7 @@
-import type { LucideIcon } from 'lucide-react'
-import { ArrowUpRight, Camera, HeartHandshake, Mail, MapPin, MessageCircle } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { ArrowUpRight, Camera, HeartHandshake, Mail, MapPin } from 'lucide-react'
+import type { ComponentType, ReactNode, SVGProps } from 'react'
 import { SectionIntro } from '@/components/section-intro'
+import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { buttonVariants } from '@/components/ui/button'
 import { business, contact, ui } from '@/content/site'
 import { externalLinkProps, mapSearchUrl } from '@/lib/links'
@@ -38,7 +38,7 @@ export function ContactSection() {
           <ContactRow icon={HeartHandshake} label={contact.labels.service}>
             <p className="font-semibold">{business.serviceMode}</p>
           </ContactRow>
-          <ContactRow icon={MessageCircle} label={contact.labels.whatsapp}>
+          <ContactRow icon={WhatsAppIcon} label={contact.labels.whatsapp}>
             <a href={whatsappUrl(contact.whatsappCta.message)} {...externalLinkProps} className={linkStyle}>
               {contact.whatsappCta.label}
               <span className="sr-only"> {ui.newTabSuffix}</span>
@@ -80,7 +80,7 @@ function ContactRow({
   label,
   children,
 }: {
-  icon: LucideIcon
+  icon: ComponentType<SVGProps<SVGSVGElement>>
   label: string
   children: ReactNode
 }) {

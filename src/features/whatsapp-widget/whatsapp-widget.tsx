@@ -1,7 +1,8 @@
 import { AnimatePresence, m } from 'motion/react'
-import { MessageCircle, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ResponsiveImage } from '@/components/responsive-image'
+import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { WhatsAppLink } from '@/components/whatsapp-link'
 import { whatsappWidget } from '@/content/site'
 import { duration, easeOut } from '@/lib/motion'
@@ -116,11 +117,7 @@ export function WhatsAppWidget() {
             transition={{ duration: duration.fast, ease: easeOut }}
             className="grid place-items-center"
           >
-            {open ? (
-              <X aria-hidden="true" className="size-6" />
-            ) : (
-              <MessageCircle aria-hidden="true" className="size-7" />
-            )}
+            {open ? <X aria-hidden="true" className="size-6" /> : <WhatsAppIcon className="size-7" />}
           </m.span>
         </AnimatePresence>
       </button>
