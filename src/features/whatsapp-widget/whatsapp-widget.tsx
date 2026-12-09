@@ -104,8 +104,8 @@ export function WhatsAppWidget() {
         aria-controls={open ? panelId : undefined}
         aria-label={open ? whatsappWidget.closeLabel : whatsappWidget.openLabel}
         className={cn(
-          'grid size-14 cursor-pointer place-items-center rounded-full bg-whatsapp text-ink shadow-card',
-          'transition-transform duration-(--duration-fast) ease-brand hover:scale-105 active:scale-95',
+          'grid size-14 cursor-pointer place-items-center rounded-full bg-whatsapp text-white shadow-card',
+          'transition-[scale,box-shadow,filter] duration-300 ease-brand hover:scale-105 hover:brightness-105 active:scale-95',
         )}
       >
         <AnimatePresence initial={false} mode="popLayout">

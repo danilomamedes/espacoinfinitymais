@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { WhatsAppLink } from '@/components/whatsapp-link'
 import { nav, ui } from '@/content/site'
+import { MobileMenu } from '@/features/site-header/mobile-menu'
 import { cn } from '@/lib/utils'
 
 /** Barra fixa: logo, âncoras das seções (a partir do tablet) e o botão principal. */
@@ -38,7 +39,10 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <WhatsAppLink cta={nav.cta} size="md" className="hidden sm:inline-flex" />
+        <div className="flex items-center gap-2">
+          <WhatsAppLink cta={nav.cta} size="md" className="hidden sm:inline-flex" />
+          <MobileMenu />
+        </div>
       </div>
     </header>
   )
