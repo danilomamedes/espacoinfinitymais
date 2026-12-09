@@ -8,9 +8,11 @@ import { hero } from '@/content/site'
 import { useScrollTransform } from '@/hooks/use-scroll-transform'
 import { stagger } from '@/lib/motion'
 
-// Entrada da capa (CSS, ver --animate-rise em src/styles/index.css): o texto sobe em sequência;
-// a foto (LCP) já nasce visível e só assenta.
-const riseDelay = (index: number): CSSProperties => ({ animationDelay: `${0.05 + index * stagger}s` })
+// Entrada da capa (CSS, ver --animate-rise em src/styles/index.css): o texto sobe em sequência
+// logo depois da abertura do infinito (--intro-delay, definido em index.html).
+const riseDelay = (index: number): CSSProperties => ({
+  animationDelay: `calc(var(--intro-delay, 0s) + ${0.05 + index * stagger}s)`,
+})
 
 /**
  * Capa. No desktop ela fica presa ao topo e a seção seguinte desliza por cima; enquanto isso,
@@ -72,7 +74,7 @@ export function HeroSection() {
           style={{ y: photoY, scale: photoScale }}
           className="relative mx-auto w-full max-w-sm origin-bottom sm:max-w-lg lg:col-span-6 lg:mx-0 lg:max-w-none xl:-mr-10 xl:w-[110%]"
         >
-          <div className="animate-settle">
+          <div className="animate-settle" style={riseDelay(0)}>
             <ResponsiveImage
               photo={hero.photo}
               priority
@@ -95,9 +97,8 @@ function HeroBackdrop() {
     <>
       <div className="absolute right-[-20%] bottom-[-10%] size-[44rem] animate-breathe rounded-full bg-[radial-gradient(closest-side,var(--gold-glow),transparent)] motion-reduce:animate-none lg:right-[-6%] lg:size-[56rem]" />
 
-      {/* Infinito da marca + feixes luminosos percorrendo continuamente a curva */}
+      {/* Infinito da marca em traço único com feixes luminosos percorrendo continuamente a curva */}
       <div className="absolute top-[16%] right-[-10%] aspect-[990/411] w-[125%] sm:w-[110%] lg:right-[-20%] lg:w-[80%]">
-        <div className="absolute inset-0 bg-contain bg-no-repeat opacity-65 max-sm:hidden sm:bg-[url(/images/infinity-1600.webp)]" />
         <svg viewBox="0 0 990 411" fill="none" className="h-full w-full overflow-visible" aria-hidden="true">
           {/* Traço base discreto (visível também no celular) */}
           <path d={INFINITY_PATH} stroke="var(--gold-deep)" strokeWidth="1.25" strokeOpacity="0.22" />

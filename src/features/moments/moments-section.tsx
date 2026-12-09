@@ -4,7 +4,6 @@ import { SectionIntro } from '@/components/section-intro'
 import {
   Carousel,
   CarouselContent,
-  CarouselDots,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
@@ -48,17 +47,15 @@ export function MomentsSection() {
         <MomentSlides />
 
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center justify-between gap-4">
-            <CarouselDots goToLabel={moments.goToLabel} className="-ml-3.5" />
-            <div className="flex gap-3 md:hidden">
+          <div className="flex items-center justify-between gap-4 md:hidden">
+            <SlideCounter />
+            <div className="flex gap-3">
               <CarouselPrevious label={moments.previousLabel} />
               <CarouselNext label={moments.nextLabel} />
             </div>
           </div>
-          <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-8">
-            <p className="max-w-xs text-mist">{moments.closing}</p>
-            <WhatsAppLink cta={moments.cta} className="w-full sm:w-auto" />
-          </div>
+          <p className="max-w-xs text-mist">{moments.closing}</p>
+          <WhatsAppLink cta={moments.cta} className="w-full sm:w-auto" />
         </div>
       </Carousel>
     </section>
@@ -76,6 +73,7 @@ function MomentSlides() {
           <CarouselItem
             key={photo.name}
             aria-label={moments.slideLabel(index + 1, total)}
+            aria-current={active ? 'true' : undefined}
             className="basis-[86%] sm:basis-[70%] lg:basis-[58%]"
           >
             <div
@@ -86,7 +84,7 @@ function MomentSlides() {
             >
               <ResponsiveImage
                 photo={photo}
-                sizes="(min-width: 1280px) 740px, (min-width: 1024px) 58vw, (min-width: 640px) 68vw, 84vw"
+                sizes="(min-width: 1024px) 58vw, (min-width: 640px) 70vw, 86vw"
                 className="aspect-[4/3] w-full object-cover"
                 draggable={false}
               />

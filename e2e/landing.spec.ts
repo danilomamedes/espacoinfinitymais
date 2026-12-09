@@ -55,26 +55,14 @@ test.describe('landing page', () => {
     const carousel = page.getByRole('region', { name: 'Fotos dos encontros do Espaço Infinity' })
     const next = carousel.getByRole('button', { name: 'Próxima foto' }).locator('visible=true')
     await next.scrollIntoViewIfNeeded()
-    await expect(carousel.getByRole('button', { name: 'Ir para a foto 1' })).toHaveAttribute(
-      'aria-current',
-      'true',
-    )
+    await expect(carousel.getByRole('group', { name: 'Foto 1 de 5' })).toHaveAttribute('aria-current', 'true')
     await next.click()
-    await expect(carousel.getByRole('button', { name: 'Ir para a foto 2' })).toHaveAttribute(
-      'aria-current',
-      'true',
-    )
+    await expect(carousel.getByRole('group', { name: 'Foto 2 de 5' })).toHaveAttribute('aria-current', 'true')
     await next.focus()
     await page.keyboard.press('ArrowRight')
-    await expect(carousel.getByRole('button', { name: 'Ir para a foto 3' })).toHaveAttribute(
-      'aria-current',
-      'true',
-    )
+    await expect(carousel.getByRole('group', { name: 'Foto 3 de 5' })).toHaveAttribute('aria-current', 'true')
     await page.keyboard.press('ArrowLeft')
-    await expect(carousel.getByRole('button', { name: 'Ir para a foto 2' })).toHaveAttribute(
-      'aria-current',
-      'true',
-    )
+    await expect(carousel.getByRole('group', { name: 'Foto 2 de 5' })).toHaveAttribute('aria-current', 'true')
   })
 
   test('balão do WhatsApp abre, fecha com Esc e não mexe a página para o lado', async ({ page }) => {

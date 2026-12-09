@@ -2,7 +2,7 @@
 // estado do slide atual exposto para os indicadores e limpeza completa dos eventos.
 import * as React from 'react'
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -172,7 +172,7 @@ function CarouselPrevious({
       aria-label={label}
       {...props}
     >
-      <ArrowLeft aria-hidden="true" />
+      <ChevronLeft aria-hidden="true" />
     </Button>
   )
 }
@@ -196,7 +196,7 @@ function CarouselNext({
       aria-label={label}
       {...props}
     >
-      <ArrowRight aria-hidden="true" />
+      <ChevronRight aria-hidden="true" />
     </Button>
   )
 }
