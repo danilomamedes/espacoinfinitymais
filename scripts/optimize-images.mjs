@@ -9,9 +9,22 @@ const OUT = 'public'
 const IMG = path.join(OUT, 'images')
 
 const photos = [
-  // Recorte do casal (capa). A versão de nao-usados/ é a mesma foto em resolução maior.
-  { src: 'nao-usados/tiago-e-aline.png', name: 'tiago-e-aline-felipe', widths: [360, 540, 720, 855] },
-  { src: 'imagens/fotos/Perfil-Whatsapp-.jpg', name: 'tiago-e-aline-estudio', widths: [400, 600] },
+  // Retrato oficial do casal com recorte transparente (capa) e versão em estúdio (quem somos).
+  {
+    src: 'imagens/fotos/tiago-e-aline-felipe-espaco-infinity-mais.png',
+    name: 'tiago-e-aline-felipe-espaco-infinity-mais',
+    widths: [360, 540, 720, 881],
+  },
+  {
+    src: 'imagens/fotos/tiago-e-aline-felipe-nossa-essencia-espaco-infinity-mais.png',
+    name: 'tiago-e-aline-felipe-nossa-essencia-espaco-infinity-mais',
+    widths: [400, 600, 850],
+  },
+  {
+    src: 'imagens/fotos/tiago-e-aline-felipe-fundadores-espaco-infinity-mais.jpg',
+    name: 'tiago-e-aline-felipe-fundadores-espaco-infinity-mais',
+    widths: [400],
+  },
   ...[1, 2, 3, 4, 5].map((n) => ({
     src: `imagens/fotos/Infinity-Momentos-que-Transformam-${n}.jpg`,
     name: `momento-${n}`,
@@ -54,7 +67,7 @@ async function optimizePhoto({ src, name, widths }) {
 async function buildShareImage() {
   const W = 1200
   const H = 630
-  const couple = await sharp(path.join(SRC, 'nao-usados/tiago-e-aline.png'))
+  const couple = await sharp(path.join(SRC, 'imagens/fotos/tiago-e-aline-felipe-espaco-infinity-mais.png'))
     .resize({ height: 600 })
     .toBuffer()
   const { width: coupleWidth = 0 } = await sharp(couple).metadata()

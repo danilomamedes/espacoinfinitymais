@@ -30,6 +30,10 @@ export const ui = {
   homeLabel: 'Espaço Infinity + Vida e Saúde, início da página',
   newTabSuffix: '(abre em nova aba)',
   mainNavLabel: 'Seções da página',
+  openMenuLabel: 'Abrir menu',
+  closeMenuLabel: 'Fechar menu',
+  menuTitle: 'Menu',
+  menuDescription: 'Navegue pelas seções da página.',
 } as const
 
 export const nav: { links: readonly NavLink[]; cta: WhatsAppCta } = {
@@ -51,11 +55,11 @@ export const hero = {
   cta: { label: SCHEDULE_LABEL, message: SCHEDULE_MESSAGE } satisfies WhatsAppCta,
   note: FIRST_STEP_NOTE,
   photo: {
-    name: 'tiago-e-aline-felipe',
-    widths: [360, 540, 720, 855],
-    width: 855,
-    height: 1065,
-    alt: 'Tiago e Aline Felipe, fundadores do Espaço Infinity + Vida e Saúde, abraçados e sorrindo.',
+    name: 'tiago-e-aline-felipe-espaco-infinity-mais',
+    widths: [360, 540, 720, 881],
+    width: 881,
+    height: 1013,
+    alt: 'Tiago e Aline Felipe, fundadores do Espaço Infinity + Vida e Saúde, sorrindo em retrato de estúdio.',
   } satisfies Photo,
 }
 
@@ -89,10 +93,10 @@ export const about = {
   } satisfies WhatsAppCta,
   note: FIRST_STEP_NOTE,
   photo: {
-    name: 'tiago-e-aline-estudio',
-    widths: [400, 600],
-    width: 600,
-    height: 600,
+    name: 'tiago-e-aline-felipe-nossa-essencia-espaco-infinity-mais',
+    widths: [400, 600, 850],
+    width: 850,
+    height: 1004,
     alt: 'Tiago e Aline Felipe, fundadores do Espaço Infinity + Vida e Saúde.',
   } satisfies Photo,
 }
@@ -299,10 +303,10 @@ export const whatsappWidget = {
     message: 'Olá! Vi o site e gostaria de conversar com vocês.',
   } satisfies WhatsAppCta,
   avatar: {
-    name: 'tiago-e-aline-estudio',
+    name: 'tiago-e-aline-felipe-fundadores-espaco-infinity-mais',
     widths: [400],
-    width: 600,
-    height: 600,
+    width: 900,
+    height: 1125,
     alt: 'Tiago e Aline Felipe',
   } satisfies Photo,
 }
