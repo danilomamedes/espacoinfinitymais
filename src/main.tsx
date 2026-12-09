@@ -26,5 +26,12 @@ if (prerendered) {
 // A partir daqui o Motion cuida das outras entradas [data-reveal] (ver src/styles/index.css).
 document.documentElement.dataset.hydrated = ''
 
+// A abertura (index.html) some sozinha via CSS; aqui só sai do DOM quando a animação de saída acaba.
+const preloader = document.getElementById('preloader')
+if (preloader && getComputedStyle(preloader).visibility === 'hidden') preloader.remove()
+preloader?.addEventListener('animationend', (event) => {
+  if (event.animationName === 'preloader-out') preloader.remove()
+})
+
 if (prerendered) hydrateRoot(root, app)
 else createRoot(root).render(app)
