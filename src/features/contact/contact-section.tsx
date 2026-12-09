@@ -1,4 +1,4 @@
-import { ArrowUpRight, Camera, HeartHandshake, Mail, MapPin } from 'lucide-react'
+import { ArrowUpRight, Camera, HeartHandshake, MapPin } from 'lucide-react'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 import { SectionIntro } from '@/components/section-intro'
 import { WhatsAppIcon } from '@/components/whatsapp-icon'
@@ -46,15 +46,6 @@ export function ContactSection() {
             <a href={whatsappUrl(contact.whatsappCta.message)} {...externalLinkProps} className={linkStyle}>
               {contact.whatsappCta.label}
               <span className="sr-only"> {ui.newTabSuffix}</span>
-            </a>
-          </ContactRow>
-          <ContactRow icon={Mail} label={contact.labels.email}>
-            <a href={`mailto:${business.email}`} className={linkStyle}>
-              {/* Quebra de linha permitida antes do @, para o e-mail não partir no meio no celular. */}
-              <span>
-                {business.email.split('@')[0]}
-                <wbr />@{business.email.split('@')[1]}
-              </span>
             </a>
           </ContactRow>
           <ContactRow icon={MapPin} label={contact.labels.address}>

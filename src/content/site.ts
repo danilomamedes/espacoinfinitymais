@@ -11,7 +11,6 @@ export const business = {
   tagline: 'Transformando Pessoas, Cuidando da Alma.',
   whatsappNumber: '5562981209231',
   whatsappDisplay: '(62) 98120-9231',
-  email: 'contato@espacoinfinitymais.com.br',
   address: {
     street: 'Avenida Madri, 1494',
     district: 'Faiçalville',
@@ -278,7 +277,6 @@ export const contact = {
   labels: {
     service: 'Atendimento',
     whatsapp: 'WhatsApp',
-    email: 'E-mail',
     address: 'Endereço',
     map: 'Ver no mapa',
     instagram: 'Instagram',

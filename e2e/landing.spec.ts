@@ -30,7 +30,6 @@ test.describe('landing page', () => {
   })
 
   test('contatos do briefing', async ({ page }) => {
-    await expect(page.locator('a[href="mailto:contato@espacoinfinitymais.com.br"]').first()).toBeVisible()
     await expect(
       page.locator('a[href="https://www.instagram.com/espacoinfinitymais/"]').first(),
     ).toBeVisible()
@@ -125,7 +124,6 @@ test('áreas de toque do contato com 44 px ou mais', async ({ page }) => {
   const contact = page.locator('#contato')
   const links = [
     contact.locator('a[href*="wa.me"]'),
-    contact.locator('a[href^="mailto:"]'),
     contact.getByRole('link', { name: /Ver no mapa/ }),
     page.getByRole('link', { name: /início da página/ }),
   ]
