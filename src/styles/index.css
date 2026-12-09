@@ -135,7 +135,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
     -webkit-text-size-adjust: 100%;
     /* Barra de rolagem fina com as cores da marca */

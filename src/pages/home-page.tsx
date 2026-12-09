@@ -9,8 +9,11 @@ import { ProgramsSection } from '@/features/programs/programs-section'
 import { ProsaCtaSection } from '@/features/prosa-cta/prosa-cta-section'
 import { SiteHeader } from '@/features/site-header/site-header'
 import { WhatsAppWidget } from '@/features/whatsapp-widget/whatsapp-widget'
+import { useLenis } from '@/hooks/use-lenis'
 
 export function HomePage() {
+  useLenis()
+
   return (
     // reducedMotion="user": com prefers-reduced-motion, o Motion tira deslocamentos e escalas.
     <LazyMotion features={domAnimation} strict>
