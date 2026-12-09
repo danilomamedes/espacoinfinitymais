@@ -32,6 +32,7 @@ export type Program = {
   id: 'decolar' | 'ps' | 'mis' | 'ttis' | 'pfis' | 'psr'
   name: string
   icon: string
+  photo: Photo
   headline: string
   text: string
   badge?: string

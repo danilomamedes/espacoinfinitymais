@@ -26,11 +26,23 @@ const photos = [
     widths: [400],
   },
   ...[1, 2, 3, 4, 5].map((n) => ({
-    src: `imagens/fotos/Infinity-Momentos-que-Transformam-${n}.jpg`,
-    name: `momento-${n}`,
-    widths: [480, 800, 1134],
+    src: `imagens/fotos/encontro-espaco-infinity-mais-${n}.jpg`,
+    name: `encontro-espaco-infinity-mais-${n}`,
+    widths: [800, 1280, 1800],
   })),
-  { src: 'imagens/fundos/Infinity-Momentos-que-Transformam-.jpg', name: 'prosa-fundo', widths: [640, 1280] },
+  ...[
+    'programa-decolar-espaco-infinity-mais',
+    'programa-ps-prosa-de-sucesso-espaco-infinity-mais',
+    'programa-mis-mentoria-inteligencia-sistemica-espaco-infinity-mais',
+    'programa-ttis-treinamento-terapeutico-espaco-infinity-mais',
+    'programa-pfis-sucesso-filhos-espaco-infinity-mais',
+    'programa-psr-sucesso-relacao-espaco-infinity-mais',
+  ].map((name) => ({
+    src: `imagens/programas/${name}.jpg`,
+    name,
+    widths: [640, 1152],
+  })),
+  { src: 'imagens/fundos/Infinity-Momentos-que-Transformam-.jpg', name: 'prosa-fundo', widths: [800, 1280] },
 ]
 
 const svgs = [
@@ -54,11 +66,11 @@ async function optimizePhoto({ src, name, widths }) {
     const base = sharp(input).resize({ width })
     await base
       .clone()
-      .avif({ quality: 55, effort: 6 })
+      .avif({ quality: 78, effort: 6 })
       .toFile(path.join(IMG, `${name}-${width}.avif`))
     await base
       .clone()
-      .webp({ quality: 78 })
+      .webp({ quality: 90, alphaQuality: 95 })
       .toFile(path.join(IMG, `${name}-${width}.webp`))
   }
 }
