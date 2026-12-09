@@ -17,7 +17,11 @@ const linkStyle =
 export function ContactSection() {
   const headingId = `${contact.id}-title`
   return (
-    <section id={contact.id} aria-labelledby={headingId} className="bg-cream py-24 text-ink sm:py-32">
+    <section
+      id={contact.id}
+      aria-labelledby={headingId}
+      className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-cream py-24 text-ink sm:-mt-16 sm:rounded-t-[4rem] sm:py-32"
+    >
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col items-start gap-8 lg:col-span-6">
           <SectionIntro intro={contact.intro} headingId={headingId} tone="light" />
@@ -34,7 +38,7 @@ export function ContactSection() {
           </a>
         </div>
 
-        <ul className="flex flex-col divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white lg:col-span-6">
+        <ul className="flex flex-col divide-y divide-ink/10 border-y border-ink/10 lg:col-span-6">
           <ContactRow icon={HeartHandshake} label={contact.labels.service}>
             <p className="font-semibold">{business.serviceMode}</p>
           </ContactRow>
@@ -85,8 +89,8 @@ function ContactRow({
   children: ReactNode
 }) {
   return (
-    <li className="flex gap-4 p-6 sm:p-7">
-      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-cream-deep text-ink">
+    <li className="flex gap-5 py-6 sm:py-7">
+      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-gold">
         <Icon aria-hidden="true" className="size-5" />
       </span>
       <div className="flex min-w-0 flex-col gap-1">

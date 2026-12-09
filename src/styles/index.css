@@ -20,6 +20,9 @@
   --mist: #e9e9ea;
   --slate: #a3a4aa;
   --whatsapp: #25d366;
+  --gold-glow: rgb(249 210 97 / 0.22);
+  --ink-scrim: rgb(19 20 29 / 0.6);
+  --ink-scrim-strong: rgb(19 20 29 / 0.95);
 
   --background: var(--ink);
   --foreground: var(--cream);
@@ -98,6 +101,7 @@
   --text-lead--line-height: 1.6;
 
   --shadow-glow: 0 20px 60px -20px rgb(249 210 97 / 0.35);
+  --shadow-glow-hover: 0 24px 64px -16px rgb(249 210 97 / 0.55);
   --shadow-card: 0 24px 48px -24px rgb(19 20 29 / 0.35);
 
   --z-header: 40;
@@ -127,11 +131,53 @@
       opacity: 0;
     }
   }
+
+  /* Detalhes em loop (o "+" flutuando, a seta da capa, o infinito acendendo). Desligados com reduced motion. */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-breathe: breathe 8s ease-in-out infinite;
+  --animate-infinity-trace: infinity-trace 9s linear infinite;
+  --animate-infinity-trace-slow: infinity-trace 14s linear infinite reverse;
+
+  @keyframes float {
+    50% {
+      transform: translateY(-14px) rotate(45deg);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.85;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+  @keyframes infinity-trace {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
 }
 
 @layer base {
   * {
     @apply border-border;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
   }
 
   html {

@@ -1,4 +1,5 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
+import { ScrollProgress } from '@/components/scroll-progress'
 import { ui } from '@/content/site'
 import { AboutSection } from '@/features/about/about-section'
 import { ContactSection } from '@/features/contact/contact-section'
@@ -24,6 +25,7 @@ export function HomePage() {
         >
           {ui.skipLink}
         </a>
+        <ScrollProgress />
         <SiteHeader />
         <main id="conteudo" tabIndex={-1} className="outline-none">
           <HeroSection />
